@@ -9,7 +9,7 @@
       "name": "handoff",
       "version": "0.5.0",
       "description": "Research-backed handover documentation system for multi-terminal Claude Code sessions",
-      "source": "../handoff",
+      "source": "./plugins/handoff",
       "keywords": ["handoff", "session", "compaction", "multi-terminal"]
     }
   ]
