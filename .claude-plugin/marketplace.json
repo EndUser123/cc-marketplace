@@ -1,0 +1,16 @@
+{
+  "name": "local",
+  "owner": {
+    "name": "Bruce Thomson"
+  },
+  "description": "Local marketplace for development plugins",
+  "plugins": [
+    {
+      "name": "handoff",
+      "version": "0.5.0",
+      "description": "Research-backed handover documentation system for multi-terminal Claude Code sessions",
+      "source": "../handoff",
+      "keywords": ["handoff", "session", "compaction", "multi-terminal"]
+    }
+  ]
+}
