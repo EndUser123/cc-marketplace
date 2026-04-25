@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.evidence/
+.state/
+*.egg-info/
+dist/
+build/
+.benchmarks/
+
+# Session state artifacts
+.claude/
+.evidence/
+.state/

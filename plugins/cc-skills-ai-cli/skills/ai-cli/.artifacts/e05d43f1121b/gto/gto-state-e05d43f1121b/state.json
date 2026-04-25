@@ -1,0 +1,30 @@
+{
+  "version": "3.0.0",
+  "terminal_id": "e05d43f1121b",
+  "timestamp": "2026-04-16T10:16:08.988244",
+  "session_id": "2026-04-16T10:16:08.945882",
+  "gaps": [],
+  "metadata": {
+    "timestamp": "2026-04-16T10:16:08.945882",
+    "project_root": "P:\\packages\\ai-cli\\skills\\ai-cli",
+    "terminal_id": "e05d43f1121b",
+    "viability_check": {
+      "is_viable": true,
+      "failure_reason": null
+    },
+    "git_context": {
+      "branch": "main",
+      "branch_display": "main",
+      "is_detached": false,
+      "is_worktree": false,
+      "worktree_count": 1,
+      "error": null
+    },
+    "subagent_results": {},
+    "resolution_result": {
+      "resolved_count": 0,
+      "new_count": 0,
+      "credited_skill": null
+    }
+  }
+}

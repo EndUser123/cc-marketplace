@@ -1,0 +1,17 @@
+{
+  "evaluation_log": [],
+  "leaderboard": {
+    "nvidia/nemotron-3-super-120b-a12b:free": {
+      "wins": 1,
+      "tasks": ["sequential-thinking-implementation"],
+      "notes": "Most actionable for Windows: CREATE_NO_WINDOW flag, multi-terminal safety, PreToolUse injection technique"
+    }
+  },
+  "criteria": {
+    "actionability": "Concrete implementation details vs abstract theory",
+    "platform_specifics": "Addresses Windows/multi-terminal concerns",
+    "completeness": "Full answer without truncation",
+    "uniqueness": "Contributed distinct insight beyond consensus"
+  },
+  "last_updated": "2025-01-15T00:00:00Z"
+}

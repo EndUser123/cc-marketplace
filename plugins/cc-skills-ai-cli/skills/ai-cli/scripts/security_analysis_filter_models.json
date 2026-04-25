@@ -1,0 +1,35 @@
+{
+  "file": "skills/ai-cli/scripts/filter_models.py",
+  "issues_found": 4,
+  "issues": [
+    {
+      "line": 15,
+      "severity": "MEDIUM",
+      "issue": "Hardcoded Security Data",
+      "description": "Security-related data is hardcoded instead of being dynamic",
+      "code": "BROKEN_MODELS = {"
+    },
+    {
+      "line": 41,
+      "severity": "HIGH",
+      "issue": "Insecure Cache Permissions",
+      "description": "Cache directory created without explicit permission restrictions",
+      "code": "CACHE_DIR.mkdir(parents=True, exist_ok=True)"
+    },
+    {
+      "line": 104,
+      "severity": "MEDIUM",
+      "issue": "Hardcoded Security Data",
+      "description": "Security-related data is hardcoded instead of being dynamic",
+      "code": "if current_model_id in BROKEN_MODELS:"
+    },
+    {
+      "line": 140,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    }
+  ],
+  "analysis_complete": true
+}

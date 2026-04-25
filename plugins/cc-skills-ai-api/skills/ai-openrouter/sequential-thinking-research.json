@@ -1,0 +1,70 @@
+{
+  "research_date": "2025-01-15",
+  "best_model": "nvidia/nemotron-3-super-120b-a12b:free",
+  "best_model_reason": "Most practical for Windows implementation with CREATE_NO_WINDOW flag, multi-terminal safety, concrete PreToolUse system-message injection technique, and Agent tool integration",
+  "architecture_consensus": {
+    "hook_system": "UserPromptSubmit → PreToolUse → Stop",
+    "max_iterations": 2,
+    "state_location": "P:/.claude/state/",
+    "terminal_isolation": "Required (terminal_id or client_id field)"
+  },
+  "models_consulted": [
+    {
+      "model": "openrouter/hunter-alpha",
+      "status": "complete",
+      "strengths": ["Clear flow diagrams", "Hook coordination patterns"],
+      "key_contribution": "Hook-orchestrated pipeline concept"
+    },
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "status": "complete",
+      "strengths": [
+        "Windows CREATE_NO_WINDOW flag",
+        "Multi-terminal safety",
+        "PreToolUse system-message injection",
+        "Agent tool usage for critique phase"
+      ],
+      "key_contribution": "Most actionable implementation guidance",
+      "recommended": true
+    },
+    {
+      "model": "arcee-ai/trinity-large-preview:free",
+      "status": "complete",
+      "strengths": ["Detailed state file schema", "Trigger detection regex patterns"],
+      "key_contribution": "State file structure and trigger patterns"
+    },
+    {
+      "model": "liquid/lfm-2.5-1.2b-thinking:free",
+      "status": "failed",
+      "error": "API response missing 'choices' field"
+    }
+  ],
+  "implementation_blueprint": {
+    "state_file_schema": {
+      "session_id": "uuid",
+      "trigger_phrase": "string",
+      "current_iteration": 0,
+      "max_iterations": 2,
+      "mode": "initial|critique|improvement",
+      "intermediate_answers": [],
+      "final_answer": null,
+      "active": true,
+      "terminal_id": "identifier"
+    },
+    "trigger_patterns": [
+      "\\bthink\\s+step[- ]?by[- ]?step\\b",
+      "\\bcritically\\s+analyze\\b",
+      "\\bimprove\\s+your\\s+reasoning\\b",
+      "\\biterate\\s+on\\s+your\\s+answer\\b"
+    ],
+    "hook_responsibilities": {
+      "UserPromptSubmit": "Detect sequential thinking triggers, create state file with current_iteration=0",
+      "PreToolUse": "Inject system-message for critique/improvement mode based on iteration count, enforce mode switching",
+      "Stop": "Read output, save to state, increment counter, loop back if < 2 iterations, cleanup if complete"
+    },
+    "windows_considerations": {
+      "no_console_flash": "Use CREATE_NO_WINDOW flag for subprocess calls",
+      "terminal_isolation": "Include terminal_id in state file for multi-terminal safety"
+    }
+  }
+}

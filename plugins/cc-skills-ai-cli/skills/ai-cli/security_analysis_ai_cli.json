@@ -1,0 +1,70 @@
+{
+  "file": "skills/ai-cli/ai_cli.py",
+  "issues_found": 9,
+  "issues": [
+    {
+      "line": 70,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 102,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 111,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 656,
+      "severity": "HIGH",
+      "issue": "Insecure Cache Permissions",
+      "description": "Cache directory created without explicit permission restrictions",
+      "code": "tmp_dir.mkdir(exist_ok=True)"
+    },
+    {
+      "line": 886,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 912,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 1050,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 2122,
+      "severity": "MEDIUM",
+      "issue": "Broad Exception Handling",
+      "description": "Catches all exceptions without specific handling",
+      "code": "except Exception:"
+    },
+    {
+      "line": 2808,
+      "severity": "HIGH",
+      "issue": "Insecure Cache Permissions",
+      "description": "Cache directory created without explicit permission restrictions",
+      "code": "output_path.parent.mkdir(parents=True, exist_ok=True)"
+    }
+  ],
+  "analysis_complete": true
+}

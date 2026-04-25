@@ -1,0 +1,120 @@
+{
+  "resume_snapshot": {
+    "schema_version": 2,
+    "snapshot_id": "4246a098-4dd9-4447-892d-b3b04bf235c9",
+    "terminal_id": "console_87793141-c04b-449f-b4dc-42b4c6682af7",
+    "source_session_id": "493a609c-7f86-44c8-9387-7482d29d5219",
+    "created_at": "2026-04-23T00:47:08.782344+00:00",
+    "expires_at": "2026-04-23T01:07:08.782344+00:00",
+    "status": "rejected_stale",
+    "goal": "What do you mean by .claude-directory?",
+    "current_task": "What do you mean by .claude-directory?",
+    "progress_percent": 65,
+    "progress_state": "in_progress",
+    "blockers": [],
+    "active_files": [
+      "P:/packages/cc-skills-utils/skills/main/SKILL.md",
+      "P:/packages/cc-skills-utils/CLAUDE.md",
+      "P:/packages/cc-skills-sdlc/skills/refactor/skills/refactor/SKILL.md",
+      "P:\\packages\\cc-skills-sdlc\\skills\\refactor\\skills\\refactor\\SKILL.md",
+      "P:\\__csf\\.staging\\review_bundle_refactor_2026-04-21.md",
+      "P:/.claude/skills/gitpack/SKILL.md",
+      "P:\\__csf\\.staging\\gitpack-workspace\\evals.json",
+      "P:\\__csf\\.staging\\gitpack-workspace\\iteration-1\\eval-local-dir\\eval_metadata.json",
+      "P:\\__csf\\.staging\\gitpack-workspace\\iteration-1\\eval-remote-repo\\eval_metadata.json",
+      "P:\\__csf\\.staging\\gitpack-workspace\\iteration-1\\eval-full-fidelity\\eval_metadata.json"
+    ],
+    "pending_operations": [
+      {
+        "type": "command",
+        "target": "ls -la P:/packages/cc-skills-utils/skills/ | head -60",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "find P:/packages/cc-skills-utils/skills/ -maxdepth 1 -type d | wc -l",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "for d in P:/packages/cc-skills-utils/skills/*/; do name=$(basename \"$d\"); desc=\"",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "# Check which skills have actual implementation beyond SKILL.md\nfor d in P:/pack",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "# Check overlap: search vs explore vs discover vs serena - look at what they act",
+        "state": "in_progress"
+      }
+    ],
+    "next_step": "(advisory) Previous session had pending: command on ls -la P:/packages/cc-skills-utils/skills/ | head -60.",
+    "decision_refs": [],
+    "evidence_refs": [
+      "ev_cc57e3635be54db5a2876b2f712c8f89",
+      "ev_12f1d6e935604a1f9111141e54f02a31",
+      "ev_f912edf376fa4bc081051cb0008a580f",
+      "ev_9ee14903637a4900bc8977e0fb61236e",
+      "ev_f240d9f048b14637b1d9cea70d643fa5",
+      "ev_32b21ae9eef3411ba9dd1a7055361d83"
+    ],
+    "n_1_transcript_path": "C:\\Users\\brsth\\.claude\\projects\\P--\\493a609c-7f86-44c8-9387-7482d29d5219.jsonl",
+    "n_2_transcript_path": null,
+    "message_intent": "question",
+    "goal_origin": "user_message",
+    "quality_score": 0.4,
+    "tasks_snapshot": [],
+    "rejected_at": "2026-04-23T00:48:22.253121+00:00",
+    "rejected_by_session_id": "493a609c-7f86-44c8-9387-7482d29d5219",
+    "rejection_reason": "snapshot evidence path outside project directory"
+  },
+  "decision_register": [],
+  "evidence_index": [
+    {
+      "id": "ev_cc57e3635be54db5a2876b2f712c8f89",
+      "type": "transcript",
+      "label": "Current compact transcript",
+      "path": "C:\\Users\\brsth\\.claude\\projects\\P--\\493a609c-7f86-44c8-9387-7482d29d5219.jsonl",
+      "content_hash": "sha256:5fd6274b5f5b90413e70be91e1deac7b6296bd09acf94cedfd74de07c562a87d"
+    },
+    {
+      "id": "ev_12f1d6e935604a1f9111141e54f02a31",
+      "type": "file",
+      "label": "SKILL.md",
+      "path": "P:\\packages\\cc-skills-utils\\skills\\main\\SKILL.md",
+      "content_hash": "sha256:8e14985d5d1b1e8ed4d4eb842409519e5fe89582bf5fd6aad8093f12758877e6"
+    },
+    {
+      "id": "ev_f912edf376fa4bc081051cb0008a580f",
+      "type": "file",
+      "label": "CLAUDE.md",
+      "path": "P:\\packages\\cc-skills-utils\\CLAUDE.md",
+      "content_hash": "sha256:be56161e25e822273b140600966628be542f1d32441190b6b2ec8cbd8cc1facd"
+    },
+    {
+      "id": "ev_9ee14903637a4900bc8977e0fb61236e",
+      "type": "file",
+      "label": "SKILL.md",
+      "path": "P:\\packages\\cc-skills-sdlc\\skills\\refactor\\skills\\refactor\\SKILL.md",
+      "content_hash": "sha256:4ee8a6b0d49f11f93f96229a24bfd13dd2ec7d8981249b94e2ff28bcafcefe8b"
+    },
+    {
+      "id": "ev_f240d9f048b14637b1d9cea70d643fa5",
+      "type": "file",
+      "label": "SKILL.md",
+      "path": "P:\\packages\\cc-skills-sdlc\\skills\\refactor\\skills\\refactor\\SKILL.md",
+      "content_hash": "sha256:4ee8a6b0d49f11f93f96229a24bfd13dd2ec7d8981249b94e2ff28bcafcefe8b"
+    },
+    {
+      "id": "ev_32b21ae9eef3411ba9dd1a7055361d83",
+      "type": "file",
+      "label": "review_bundle_refactor_2026-04-21.md",
+      "path": "P:\\__csf\\.staging\\review_bundle_refactor_2026-04-21.md",
+      "content_hash": "sha256:8c5ae7bc669c4f60b73b375dd06cabd9b1a6bc10fb04ab3ab76a2d6317814039"
+    }
+  ],
+  "checksum": "sha256:7e16215bdf945782cc96cf992afe606dc1e99b12ba83ccafe49d1e22be918701"
+}

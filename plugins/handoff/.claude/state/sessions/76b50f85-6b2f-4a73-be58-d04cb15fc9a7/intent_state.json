@@ -1,0 +1,10 @@
+{
+  "current_intent": {
+    "work_type": "unknown",
+    "target": "configuration",
+    "problem": "\u276f /plugin install handoff@local\n  \u23bf  Marketplace configuration file is corrupted: local.source.source: Invalid input",
+    "user_prompt": "\u276f /plugin install handoff@local\n  \u23bf  Marketplace configuration file is corrupted: local.source.source: Invalid input",
+    "timestamp": "2026-04-24T18:50:42.248913+00:00"
+  },
+  "last_updated": "2026-04-24T18:50:42.252848+00:00"
+}

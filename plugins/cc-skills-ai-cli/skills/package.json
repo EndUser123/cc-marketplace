@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "pi-nvidia-nim": "^1.1.16"
+  }
+}

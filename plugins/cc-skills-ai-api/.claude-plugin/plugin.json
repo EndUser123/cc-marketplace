@@ -1,0 +1,21 @@
+{
+  "name": "cc-skills-ai-api",
+  "description": "AI provider skills for Claude Code — multi-provider LLM access, API gateways, usage monitoring, and quota management.",
+  "version": "1.0.0",
+  "skills": [
+    "ai-api",
+    "ai-apiv2",
+    "ai-chutes",
+    "ai-gemini",
+    "ai-groq",
+    "ai-mistral",
+    "ai-models",
+    "ai-nvidia",
+    "ai-openrouter",
+    "google-ai-usage-monitor",
+    "intelligence-stream-analyze",
+    "intelligence-stream-ingest",
+    "perplexity-web-mcp",
+    "quota"
+  ]
+}

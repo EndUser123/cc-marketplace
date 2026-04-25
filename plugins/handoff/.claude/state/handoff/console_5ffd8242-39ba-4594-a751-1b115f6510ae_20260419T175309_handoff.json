@@ -1,0 +1,146 @@
+{
+  "resume_snapshot": {
+    "schema_version": 2,
+    "snapshot_id": "b99ab783-bd29-486b-87f1-b7ef2cf77f44",
+    "terminal_id": "console_5ffd8242-39ba-4594-a751-1b115f6510ae",
+    "source_session_id": "2b23f841-6774-40cc-ab86-7b7a6fcdd30f",
+    "created_at": "2026-04-19T17:53:09.478182+00:00",
+    "expires_at": "2026-04-19T18:13:09.478182+00:00",
+    "status": "rejected_stale",
+    "goal": "What prompt should I pass you after the Compact Event?",
+    "current_task": "What prompt should I pass you after the Compact Event?",
+    "progress_percent": 65,
+    "progress_state": "in_progress",
+    "blockers": [],
+    "active_files": [
+      "P:/packages/search-research/core/router_async.py",
+      "P:/packages/search-research/tests/simple_router_test.py",
+      "P:/packages/search-research/core/config.py",
+      "P:/packages/search-research/core/backends/local/claude_history_backend.py",
+      "P:/packages/search-research/core/unified_router.py",
+      "P:/packages/search-research/core/backends/local/notebooklm_backend.py",
+      "P:/packages/search-research/core/backends/local/yt_is_backend.py",
+      "P:/packages/search-research/core/chs/embeddings.py",
+      "P:/packages/search-research/core/chs/search.py",
+      "P:/packages/search-research/pyproject.toml"
+    ],
+    "pending_operations": [
+      {
+        "type": "skill",
+        "target": "skill: search",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "ls \"P:/packages/search-research/\" 2>/dev/null || echo \"NOT FOUND\"",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "ls \"P:/packages/search-research/core/\" 2>/dev/null",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "cd \"P:/packages/search-research\" && python -c \"from core.cli import run_search; ",
+        "state": "in_progress"
+      },
+      {
+        "type": "command",
+        "target": "ls \"P:/packages/search-research/core/backends/\" 2>/dev/null",
+        "state": "in_progress"
+      }
+    ],
+    "next_step": "(advisory) Previous session had pending: skill on skill: search.",
+    "decision_refs": [
+      "dec_781bf174f0624d9a9b1f9f385197a385",
+      "dec_4967fd9e1783459ba79ac7a95eebcfdd"
+    ],
+    "evidence_refs": [
+      "ev_34730d74d908461e82f8009d41143095",
+      "ev_cefda11fc758466495833e8dc0294255",
+      "ev_61dc420ec9b9467387d35c62fcc0aba3",
+      "ev_2b3561b99ebb48ac8cad131da291d171",
+      "ev_c13230e7bd754f348aba3d76c68301ad",
+      "ev_37f83192f9154ea98e84a775e81a3311"
+    ],
+    "n_1_transcript_path": "C:\\Users\\brsth\\.claude\\projects\\P--\\2b23f841-6774-40cc-ab86-7b7a6fcdd30f.jsonl",
+    "n_2_transcript_path": null,
+    "message_intent": "question",
+    "goal_origin": "user_message",
+    "quality_score": 0.4,
+    "tasks_snapshot": [],
+    "rejected_at": "2026-04-19T17:54:13.379989+00:00",
+    "rejected_by_session_id": "2b23f841-6774-40cc-ab86-7b7a6fcdd30f",
+    "rejection_reason": "snapshot evidence path outside project directory"
+  },
+  "decision_register": [
+    {
+      "id": "dec_781bf174f0624d9a9b1f9f385197a385",
+      "kind": "constraint",
+      "summary": "Based on the pre-mortem, here's what to fix, in priority order: **1. RISK:9 — Bash not in PATH** (most critical) Add bash path detection before `Popen`. If `bash` isn't found, log a clear error instead of silently failing. **2. RISK:6 — `should_skip_haiku` threshold is untested** We don't know if 10 messages / 5000 bytes is the right threshold. Could be skipping everything. Needs verification with a real compact first — run `/compact` in a session with 10+ messages, check if Haiku actually spawned. **3. RISK:6 — `CREATE_NEW_PROCESS_GROUP` fallback missing** If the flag is unavailable on older Python, the spawn will still fail. Should detect and fall back gracefully. **The blocker (Step 3.8) is first**: No evidence the import fix actually works in a real compact. You need to run `/compact` in a session with ≥10 messages, then check: ```bash cat ~/.claude/logs/retry_haiku.log | tail -5 ``` If there's a new entry — Haiku spawned. If not, one of the other three risks is the cause. **Which do you want to tackle first?**",
+      "details": "Based on the pre-mortem, here's what to fix, in priority order: **1. RISK:9 — Bash not in PATH** (most critical) Add bash path detection before `Popen`. If `bash` isn't found, log a clear error instead of silently failing. **2. RISK:6 — `should_skip_haiku` threshold is untested** We don't know if 10 messages / 5000 bytes is the right threshold. Could be skipping everything. Needs verification with a real compact first — run `/compact` in a session with 10+ messages, check if Haiku actually spawned. **3. RISK:6 — `CREATE_NEW_PROCESS_GROUP` fallback missing** If the flag is unavailable on older Python, the spawn will still fail. Should detect and fall back gracefully. **The blocker (Step 3.8) is first**: No evidence the import fix actually works in a real compact. You need to run `/compact` in a session with ≥10 messages, then check: ```bash cat ~/.claude/logs/retry_haiku.log | tail -5 ``` If there's a new entry — Haiku spawned. If not, one of the other three risks is the cause. **Which do you want to tackle first?**",
+      "priority": "high",
+      "applies_when": "Continue the current task after compact.",
+      "source_refs": [
+        "ev_34730d74d908461e82f8009d41143095"
+      ]
+    },
+    {
+      "id": "dec_4967fd9e1783459ba79ac7a95eebcfdd",
+      "kind": "constraint",
+      "summary": "You're right — the threshold was a assumption from the plan that we never validated. The original rationale (DD-4 in the plan) was \"Haiku produces noise on small transcripts,\" but that's an untested claim. If you want Haiku to always run, we should remove the threshold gate entirely. Let me check what it looks like:",
+      "details": "You're right — the threshold was a assumption from the plan that we never validated. The original rationale (DD-4 in the plan) was \"Haiku produces noise on small transcripts,\" but that's an untested claim. If you want Haiku to always run, we should remove the threshold gate entirely. Let me check what it looks like:",
+      "priority": "high",
+      "applies_when": "Continue the current task after compact.",
+      "source_refs": [
+        "ev_34730d74d908461e82f8009d41143095"
+      ]
+    }
+  ],
+  "evidence_index": [
+    {
+      "id": "ev_34730d74d908461e82f8009d41143095",
+      "type": "transcript",
+      "label": "Current compact transcript",
+      "path": "C:\\Users\\brsth\\.claude\\projects\\P--\\2b23f841-6774-40cc-ab86-7b7a6fcdd30f.jsonl",
+      "content_hash": "sha256:a2c7012c13cafc0b9300860b78c57e87b1cc4c76792d4002bfcc2fda45fffbc6"
+    },
+    {
+      "id": "ev_cefda11fc758466495833e8dc0294255",
+      "type": "file",
+      "label": "router_async.py",
+      "path": "P:\\packages\\search-research\\core\\router_async.py",
+      "content_hash": "sha256:4a0519dadce1bc3c355b9d394e273dedcc8e498cd810b7511d12d0390bb783d5"
+    },
+    {
+      "id": "ev_61dc420ec9b9467387d35c62fcc0aba3",
+      "type": "file",
+      "label": "simple_router_test.py",
+      "path": "P:\\packages\\search-research\\tests\\simple_router_test.py",
+      "content_hash": "sha256:0d388dd7ab2d44192ef28cd1821c226a8a420dd930f5a9335563eee9d142839e"
+    },
+    {
+      "id": "ev_2b3561b99ebb48ac8cad131da291d171",
+      "type": "file",
+      "label": "config.py",
+      "path": "P:\\packages\\search-research\\core\\config.py",
+      "content_hash": "sha256:ffca65246e150dedaf6d6ee65f23d462f72de2faed4fd218766ec70eb0c50b19"
+    },
+    {
+      "id": "ev_c13230e7bd754f348aba3d76c68301ad",
+      "type": "file",
+      "label": "claude_history_backend.py",
+      "path": "P:\\packages\\search-research\\core\\backends\\local\\claude_history_backend.py",
+      "content_hash": "sha256:4eafbb52282926ba5386bd5fb1a3d2b246b9d326d28faa648e467dad99baa445"
+    },
+    {
+      "id": "ev_37f83192f9154ea98e84a775e81a3311",
+      "type": "file",
+      "label": "unified_router.py",
+      "path": "P:\\packages\\search-research\\core\\unified_router.py",
+      "content_hash": "sha256:7c96a32298858d2d40fad34559f0fe28f3cd5f3a450bb022e039c9e6520761dd"
+    }
+  ],
+  "checksum": "sha256:60304c98a546ca8a073274aaae6131aff0c5c858d620fe823eed4494b3ae89ec"
+}

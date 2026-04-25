@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "resume_snapshot": {
+    "schema_version": 2,
+    "snapshot_id": "92264ab4-7207-4543-817c-df6ef281186d",
+    "terminal_id": "console_864208e1-106c-4880-8695-187aa1a78e51",
+    "source_session_id": "76b50f85-6b2f-4a73-be58-d04cb15fc9a7",
+    "created_at": "2026-04-24T14:26:34.552385+00:00",
+    "expires_at": "2026-04-24T14:46:34.552385+00:00",
+    "status": "consumed",
+    "goal": "yes please",
+    "current_task": "yes please",
+    "progress_percent": 65,
+    "progress_state": "in_progress",
+    "blockers": [],
+    "active_files": [
+      "P:/.claude/hooks/SessionStart.py",
+      "P:/.claude/arch_decisions/ADR-006-compact-handoff-verbatim-field.md",
+      "P:/.claude/hooks/SessionStart_handoff_restore.py",
+      "P:/.claude/hooks/SessionStart_tldr.py",
+      "P:/.claude/hooks/UserPromptSubmit_modules/handoff_context_injector.py",
+      "P:/.claude/hooks/PreCompact.py",
+      "P:/packages/handoff/scripts/hooks/PreCompact_handoff_capture.py",
+      "P:/.claude/hooks/SessionEnd_tldr.py",
+      "P:/packages/handoff/scripts/hooks/__lib/handoff_v2.py",
+      "P:/.claude/hooks/tests/test_session_start_tldr.py"
+    ],
+    "pending_operations": [
+      {
+        "type": "investigation",
+        "target": "files: **/*handoff*",
+        "state": "in_progress"
+      },
+      {
+        "type": "investigation",
+        "target": "files: **/*compact*",
+        "state": "in_progress"
+      },
+      {
+        "type": "investigation",
+        "target": "files: **/*SessionStart*",
+        "state": "in_progress"
+      },
+      {
+        "type": "read",
+        "target": "P:/.claude/hooks/SessionStart.py",
+        "state": "in_progress"
+      },
+      {
+        "type": "investigation",
+        "target": "files: *handoff*",
+        "state": "in_progress"
+      }
+    ],
+    "next_step": "(advisory) Previous session had pending: investigation on files: **/*handoff*.",
+    "decision_refs": [],
+    "evidence_refs": [
+      "ev_1fbb26da59d14999a5f0639c9dc28bdf",
+      "ev_d513ff78d38a43e1b15b9277ebe48c7a",
+      "ev_e4ef5bd1c59648be9f4d9bce71fef5b4",
+      "ev_7a4bb85146ae47d7b7e295048ba6f27b",
+      "ev_2cf6714ee3514e3eb533bfa76e04d47d",
+      "ev_43ae1757f0fd4c6caf68744c0514b3a6"
+    ],
+    "n_1_transcript_path": "C:\\Users\\brsth\\.claude\\projects\\P--\\76b50f85-6b2f-4a73-be58-d04cb15fc9a7.jsonl",
+    "n_2_transcript_path": null,
+    "message_intent": "instruction",
+    "goal_origin": "user_message",
+    "quality_score": 0.4,
+    "tasks_snapshot": [],
+    "session_chain": [
+      "76b50f85-6b2f-4a73-be58-d04cb15fc9a7"
+    ],
+    "last_user_message": "\"z-ai/glm-5.1 model is only available through nvidia-nim or huggingface providers\", not true.  Why do you say this?",
+    "consumed_at": "2026-04-24T14:28:09.414877+00:00",
+    "consumed_by_session_id": "76b50f85-6b2f-4a73-be58-d04cb15fc9a7"
+  },
+  "decision_register": [],
+  "evidence_index": [
+    {
+      "id": "ev_1fbb26da59d14999a5f0639c9dc28bdf",
+      "type": "transcript",
+      "label": "Current compact transcript",
+      "path": "C:\\Users\\brsth\\.claude\\projects\\P--\\76b50f85-6b2f-4a73-be58-d04cb15fc9a7.jsonl",
+      "content_hash": "sha256:3b8641aab6c3c6fa94841eb56e31993fdfeb596063597585ae86f733608b46b5"
+    },
+    {
+      "id": "ev_d513ff78d38a43e1b15b9277ebe48c7a",
+      "type": "file",
+      "label": "SessionStart.py",
+      "path": "P:\\.claude\\hooks\\SessionStart.py",
+      "content_hash": "sha256:913f1f7446c9fb0490b94ca968ec53792f62bbf4f3f5e5db453e4cc9427ebe81"
+    },
+    {
+      "id": "ev_e4ef5bd1c59648be9f4d9bce71fef5b4",
+      "type": "file",
+      "label": "ADR-006-compact-handoff-verbatim-field.md",
+      "path": "P:\\.claude\\arch_decisions\\ADR-006-compact-handoff-verbatim-field.md"
+    },
+    {
+      "id": "ev_7a4bb85146ae47d7b7e295048ba6f27b",
+      "type": "file",
+      "label": "SessionStart_handoff_restore.py",
+      "path": "P:\\packages\\handoff\\scripts\\hooks\\SessionStart_handoff_restore.py",
+      "content_hash": "sha256:9c980494618a444a0d5e93117211fd9c6ca769b5517d3a329785d7981180d1a9"
+    },
+    {
+      "id": "ev_2cf6714ee3514e3eb533bfa76e04d47d",
+      "type": "file",
+      "label": "SessionStart_tldr.py",
+      "path": "P:\\.claude\\hooks\\SessionStart_tldr.py",
+      "content_hash": "sha256:11b3309ca3ea337068e780d0dd4d089c8ceea480f4c838d6a8b7c89cfab243dc"
+    },
+    {
+      "id": "ev_43ae1757f0fd4c6caf68744c0514b3a6",
+      "type": "file",
+      "label": "handoff_context_injector.py",
+      "path": "P:\\.claude\\hooks\\UserPromptSubmit_modules\\handoff_context_injector.py",
+      "content_hash": "sha256:8ecaab7787026d670e76958ccade11fe98a422b40f647fb18f3a1e24c9ab09ce"
+    }
+  ],
+  "checksum": "sha256:7d439e4928a6f6be61adf4ab4337578fff04194ae0c2095a11c41f8ad7fef981",
+  "environment_context": {
+    "git_state": {
+      "branch": "main",
+      "has_uncommitted_changes": false,
+      "last_commit": {
+        "hash": "1a221fdf",
+        "message": "chore(hooks): update hooks",
+        "timestamp": "2026-04-23 22:22:53 -0600"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cc-skills-media",
+  "description": "Media skills for Claude Code — NotebookLM integration, YouTube processing, and course generation.",
+  "version": "1.0.0",
+  "skills": [
+    "codebase-to-course",
+    "nlm",
+    "nlm-cleanup",
+    "nlm-skill",
+    "nlm-to-wiki",
+    "notebooklm",
+    "notebooklm-expert",
+    "yt-is",
+    "yt-nlm",
+    "yt-selenium"
+  ]
+}
