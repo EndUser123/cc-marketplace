@@ -22,7 +22,7 @@ SDLC skills for Claude Code — architecture, planning, code quality, testing, r
 | docs | /docs - Documentation Automation |
 | docs-validate | Documentation Quality Validation |
 | dpef | DPEF - Deterministic Prompt Execution Framework |
-| go_2.0 | /go_2.0 — Local PR-Ready Ralph Loop v2 |
+| go | /go — Local PR-Ready Ralph Loop |
 | harden | /harden |
 | mermaid-c4 | Mermaid Diagrams |
 | mermaid-davila7 | Mermaid Diagramming |
@@ -65,33 +65,6 @@ All runtime artifacts write to:
  from  env var (falls back to ).
 
 Skills MUST NOT write state to their own directory or to the package root.
-
-## Scripts / Forked Tools
-
-### skill-creator (subscription-first fork)
-
-Fork of the `skill-creator` plugin with subscription-only API substitution.
-
-**Location:** `scripts/skill_creator/`
-
-**Why forked:** The original uses `anthropic.Anthropic()` for description improvement (separate API cost). This fork substitutes `claude -p` calls, routing through the Claude Code subscription.
-
-**Key files:**
-- `improve_description.py` — `claude_p()` substitution instead of `client.messages.create()`
-- `sync_check.py` — auto-detects upstream plugin updates via SHA256[:12] hashes
-- `run_loop.py` — full eval+improve loop calling `claude -p` throughout
-- `run_eval.py` — trigger eval via `claude -p` (no API cost)
-
-**Invocation:**
-```bash
-cd P:/packages/cc-skills-sdlc
-python -m scripts.skill_creator.run_loop --eval-set <path> --skill-path <path> --model sonnet
-python -m scripts.skill_creator.run_eval --eval-set <path> --skill-path <path>
-```
-
-**Version tracking:** On each run, `sync_check.py` compares hashes of tracked plugin scripts against `.fork_metadata.json`. If the plugin updates, it warns — run `python scripts/skill_creator/sync_check.py --check` to see what changed, then cherry-pick upstream changes.
-
-**Tracked files (5):** `improve_description.py`, `run_loop.py`, `run_eval.py`, `utils.py`, `generate_report.py`
 
 ## Installation
 
