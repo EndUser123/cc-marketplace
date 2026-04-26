@@ -1,3 +1,0 @@
-{
-  "test_handoff_integration.py::test_restore_uses_workspace_root_not_transcript_archive_root": true
-}
